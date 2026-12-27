@@ -21,6 +21,9 @@ Nesta reprodução, a transferência de aprendizagem foi aplicada através de di
 
 
 ```python
+import warnings
+warnings.filterwarnings('ignore')
+
 import os
 import zipfile
 import numpy as np
@@ -33,17 +36,7 @@ from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 from tensorflow.keras.utils import to_categorical
 import gc
-import warnings
-warnings.filterwarnings('ignore')
 ```
-
-    WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-    I0000 00:00:1798377069.270175  120851 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-    I0000 00:00:1798377069.300683  120851 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-    To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-    WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-    I0000 00:00:1798377070.179346  120851 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-
 
 **Configuramos a GPU**
 
