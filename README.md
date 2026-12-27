@@ -2,13 +2,13 @@
 
 ### Introdução
 
-(Khaldi & Khaldi, 2024) avaliaram diversas arquiteturas de *Deep Learning*, com destaque para as **redes residuais (ResNets)** e suas variantes, para classificar imagens microscópicas de células de algas tóxicas. Estas algas fazem parte do *fitoplâncton*, um conjunto de micro-organismos aquáticos fotossintetizantes essenciais para os ecossistemas, mas que, em determinadas condições, podem formar florações nocivas. No experimento, os pesquisadores aplicaram três técnicas de *transfer learning*: **linear probing**, **fine-tuning** e uma abordagem combinada de ambas.
+(Khaldi & Khaldi, 2024) avaliaram diversas arquiteturas de *Deep Learning*, com destaque para as **redes residuais (ResNets)** e suas variantes, para classificar imagens microscópicas de células de algas tóxicas. Estas algas fazem parte do *fitoplâncton*, um conjunto de micro-organismos aquáticos fotossintetizantes essenciais para os ecossistemas, mas que, em determinadas condições, podem formar florações nocivas. No experimento, os pesquisadores aplicaram três técnicas de *transfer learning*: **linear probing**, **fine-tuning** e uma abordagem combinada de uambas.
 
 As *redes residuais* foram escolhidas por resolverem o problema de degradação comum em *redes neurais convolucionais* (**CNN**) muito profundas. À medida que novas camadas são adicionadas, essas redes tradicionais podem apresentar piora no ajuste aos dados de treinamento devido a falhas de otimização (como o desaparecimento do gradiente), problema que as conexões de "atalho" (*skip connections*) das **ResNets** mitigam.
 
 O *Transfer Learning* é uma técnica fundamental para minimizar o tempo e o custo computacional no treinamento de modelos profundos. Ela consiste na reutilização de modelos já treinados em grandes conjuntos de dados (como o **ImageNet**) para tarefas similares, como a classificação de imagens médicas ou biológicas.
 
-Nesta reprodução, a transferência de aprendizagem foi aplicada através de diferentes protocolos:
+Nesta reprodução, que teve como ponto de partida um estudo anterior sobre diagnóstico de [malária](https://github.com/guiajf/malaria), a transferência de aprendizagem foi aplicada através de diferentes protocolos:
 
 * **Linear Probing**: o modelo base (*backbone*) pré-treinado é totalmente **congelado**. Nenhum gradiente flui de volta para ele; apenas os pesos de uma nova camada classificadora linear, adicionada ao topo, são atualizados.
   
