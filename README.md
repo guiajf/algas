@@ -3401,18 +3401,15 @@ O notebook desenvolvido conseguiu reproduzir com sucesso a proposta do artigo de
 
 Khaldi, A., & Khaldi, R. (2024). *Recognition of harmful phytoplankton from microscopic images using deep learning*. arXiv preprint arXiv:2409.12900. https://arxiv.org/html/2409.12900v1
 
-https://pt.wikipedia.org/wiki/Fitopl%C3%A2ncton
+Wikipedia. (s.d.). *Fitoplâncton*. https://pt.wikipedia.org/wiki/Fitopl%C3%A2ncton
 
-https://pt.wikipedia.org/wiki/Rede_neural_residual
+Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (2026). *ResNet. Dive into Deep Learning*. https://pt.d2l.ai/chapter_convolutional-modern/resnet.html
 
-https://pt.d2l.ai/chapter_convolutional-modern/resnet.html
+GeeksforGeeks. (s.d.). *Introduction to Transfer Learning*. https://www.geeksforgeeks.org/machine-learning/ml-introduction-to-transfer-learning/
 
-https://www.geeksforgeeks.org/machine-learning/ml-introduction-to-transfer-learning/
+Inferensys. (s.d.). *Linear Probing*. https://inferensys.com/glossary/medical-imaging-and-diagnostic-vision/transfer-learning-for-medical-imaging/linear-probing
 
-https://inferensys.com/glossary/medical-imaging-and-diagnostic-vision/transfer-learning-for-medical-imaging/linear-probing
-
-https://deeplearning-jupyterbook.github.io/intro.html
-
+Deep Learning Jupyter Book. (s.d.). *Introduction*. https://deeplearning-jupyterbook.github.io/intro.html
 
 
 
