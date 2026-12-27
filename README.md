@@ -10,9 +10,9 @@ O *Transfer Learning* é uma técnica fundamental para minimizar o tempo e o cus
 
 Nesta reprodução, a transferência de aprendizagem foi aplicada através de diferentes protocolos:
 
-* **Linear Probing**: O modelo base (*backbone*) pré-treinado é totalmente **congelado**. Nenhum gradiente flui de volta para ele; apenas os pesos de uma nova camada classificadora linear, adicionada ao topo, são atualizados.
+* **Linear Probing**: o modelo base (*backbone*) pré-treinado é totalmente **congelado**. Nenhum gradiente flui de volta para ele; apenas os pesos de uma nova camada classificadora linear, adicionada ao topo, são atualizados.
   
-* **Fine-Tuning**: O modelo base é **descongelado** (total ou parcialmente), permitindo que os pesos das camadas convolucionais pré-treinadas também sejam atualizados durante o novo treinamento. Isso é feito com uma taxa de aprendizado (*learning rate*) reduzida, para refinar as características já aprendidas sem destruí-las.
+* **Fine-Tuning**: o modelo base é **descongelado** (total ou parcialmente), permitindo que os pesos das camadas convolucionais pré-treinadas também sejam atualizados durante o novo treinamento. Isso é feito com uma taxa de aprendizado (*learning rate*) reduzida, para refinar as características já aprendidas sem destruí-las.
 
 
 ## Configurações inciais
@@ -492,9 +492,9 @@ Diferentemente do *linear probing*, no *fine-tuning* o *backbone* é parcialment
 O artigo original não especifica quantas camadas são descongeladas durante o *fine-tuning*. Nesta implementação, descongelamos apenas 
 as últimas 20 camadas do backbone por dois motivos:
 
-1. **Eficiência de VRAM:** Descongelar todas as camadas causaria estouro de memória na GPU de 6GB, mesmo com *batch size* reduzido.
+1. **Eficiência de VRAM:** descongelar todas as camadas causaria estouro de memória na GPU de 6GB, mesmo com *batch size* reduzido.
    
-3. **Preservação de características:** As camadas iniciais capturam *features* genéricas (bordas, texturas) que são úteis em qualquer domínio, enquanto as camadas finais capturam *features* específicas que precisam ser ajustadas ao novo domínio (imagens microscópicas de algas).
+3. **Preservação de características:** as camadas iniciais capturam *features* genéricas (bordas, texturas) que são úteis em qualquer domínio, enquanto as camadas finais capturam *features* específicas que precisam ser ajustadas ao novo domínio (imagens microscópicas de algas).
 
 
 ```python
