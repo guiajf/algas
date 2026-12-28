@@ -3377,7 +3377,7 @@ Os resultados demonstram que é possível alcançar alta acurácia na classifica
 
 ### Impacto do pré-processamento específico
 
-Um achado crítico durante a reprodução do estudo foi a sensibilidade das diferentes arquiteturas à normalização dos dados. Inicialmente, a aplicação de uma função de pré-processamento genérica (baseada no VGG16) resultou em um desempenho drasticamente inferior para o DenseNet121 (~74%). Após a correção, implementando as funções de normalização nativas de cada *backbone* (ex: subtração de média e divisão por desvio padrão específicos do ImageNet para o DenseNet), a acurácia do modelo saltou para a faixa de 93%. Isso reforça a importância de alinhar o pipeline de dados às expectativas matemáticas da arquitetura pré-treinada.
+Um achado crítico durante a reprodução do estudo foi a sensibilidade das diferentes arquiteturas à normalização dos dados. Inicialmente, a aplicação de uma função de pré-processamento genérica (baseada no **VGG16**) resultou em um desempenho drasticamente inferior para o **DenseNet121** (~74%). Após a correção, implementando as funções de normalização nativas de cada *backbone* (ex: subtração de média e divisão por desvio padrão específicos do ImageNet para o DenseNet), a acurácia do modelo saltou para a faixa de 93%. Isso reforça a importância de alinhar o pipeline de dados às expectativas matemáticas da arquitetura pré-treinada.
 
 ### Análise das abordagens de Transfer Learning
 
