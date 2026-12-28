@@ -241,7 +241,7 @@ Nesta etapa, realizamos o pré-processamento das imagens e a divisão do dataset
 A função `preprocess_data` aplica transformações essenciais aos dados:
 - **Conversão para `float32`**: as imagens, originalmente carregadas como inteiros de 8 bits (0-255), são convertidas para o tipo `float32`, necessário para operações de rede neural e para a aplicação de precisão mista (`mixed_float16`).
   
-- **Normalização via `preprocess_input`**: os valores dos pixels são normalizados conforme o padrão esperado pelos modelos pré-treinados no ImageNet (neste caso, baseado no VGG16), subtraindo a média e escalonando os valores.
+- **Normalização via `preprocess_input`**: os valores dos pixels são normalizados conforme o padrão esperado pela arquitetura de cada modelo.
 
   
 - **Codificação one-hot dos rótulos**: os rótulos inteiros (0 a 10) são convertidos em vetores one-hot com 11 posições, formato necessário para a função de perda `categorical_crossentropy` em problemas de classificação multiclasse.
