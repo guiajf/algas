@@ -288,7 +288,7 @@ label = np.array(label)
 A divisão é realizada em duas etapas, utilizando o parâmetro `stratify` para preservar a proporção das classes em cada subconjunto:
 * **Primeira divisão**: separa 60% dos dados para treino e 40% para validação + teste (`test_size=0.4`).
   
-* **Segunda divisão**: dos 40% restantes, separa metade para validação e metade para teste (`test_size=0.5`), resultando na proporção final de **60% treino / 20% validação / 20% teste**.
+* **Segunda divisão**: dos 40% restantes, separa metade para validação e metade para teste (`test_size=0.5`), resultando na proporção final de 60% treino / 20% validação / 20% teste.
 
 O parâmetro `random_state=42` garante a reprodutibilidade dos resultados entre execuções.
 
@@ -322,10 +322,8 @@ import gc; gc.collect()
 
 ### Definimos os parâmetros do experimento
 
-O artigo original testa *batch sizes* de 4, 8, 16, 32 e 64. 
-Nesta reprodução, devido às limitações de VRAM (6GB na RTX 4050), utilizamos batch sizes 
-menores durante o *fine-tuning* (8 e 16) para evitar erros de estouro de memória. 
-Os *batch sizes* maiores (32 e 64) foram mantidos apenas para *linear probing*, onde o 
+O artigo original testa *batch sizes* de 4, 8, 16, 32 e 64. Nesta reprodução, devido às limitações de VRAM (6GB na RTX 4050), utilizamos batch sizes 
+menores durante o *fine-tuning* (8 e 16) para evitar erros de estouro de memória. Os *batch sizes* maiores (32 e 64) foram mantidos apenas para *linear probing*, onde o 
 *backbone* permanece congelado e o consumo de **VRAM** é menor.
 
 
@@ -470,7 +468,7 @@ def linear_probing(model, base_model, X_tr, Y_tr, X_v, Y_v, batch_size):
 
 **2. Fine-Tuning (Ajuste Fino)**
 
-Diferentemente do *linear probing*, no *fine-tuning* o *backbone* é parcialmente descongelado, permitindo que suas camadas finais também sejam ajustadas aos dados do novo domínio. Para evitar o *catastrophic forgetting* (esquecimento catastrófico das características aprendidas no ImageNet), descongelamos apenas as últimas 50 camadas do *backbone*, mantendo as camadas iniciais congeladas — elas capturam características visuais mais genéricas (bordas, texturas) que são úteis em qualquer domínio.
+Diferentemente do *linear probing*, no *fine-tuning* o *backbone* é parcialmente descongelado, permitindo que suas camadas finais também sejam ajustadas aos dados do novo domínio. Para evitar o *catastrophic forgetting* (esquecimento catastrófico das características aprendidas no ImageNet), descongelamos apenas as últimas 20 camadas do *backbone*, mantendo as camadas iniciais congeladas — elas capturam características visuais mais genéricas (bordas, texturas) que são úteis em qualquer domínio.
 
 - **Taxa de aprendizado**: `REDUCED_LR = 1e-4` (10× menor que no *linear probing*), para refinar os pesos sem destruí-los;
   
