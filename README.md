@@ -3353,7 +3353,7 @@ fig, ax = plt.subplots(figsize=(10, 8))
 disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=categorias)
 disp.plot(cmap='Blues', ax=ax, xticks_rotation=45)
 
-plt.title('Matriz de Confusão - melhor Mmdelo (EfficientNetB0)', fontsize=14, fontweight='bold')
+plt.title('Matriz de Confusão - melhor modelo (EfficientNetB0)', fontsize=14, fontweight='bold')
 plt.tight_layout()
 plt.show()
 ```
