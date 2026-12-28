@@ -3259,11 +3259,11 @@ plt.show()
 
 | Backbone | Abordagem | Batch Size | Acurácia no teste | Observações principais |
 | :--- | :--- | :---: | :---: | :--- |
-| **EfficientNetB0** | Linear Probing | 16 | **~96.0%** | 🏆 **Melhor resultado geral.** Alcançou desempenho equivalente ao baseline do artigo (96.97%) com menor custo computacional. |
-| **ResNet50** | Combined | 8 | ~95.0% | A abordagem de dois estágios (50 épocas linear + 50 épocas fine-tuning) refinou bem as features sem causar *overfitting*. |
-| **ResNet50** | Linear Probing | 64 | ~93.9% | Desempenho muito estável. O *batch size* maior ajudou na convergência, já que o *backbone* estava congelado. |
-| **DenseNet121** | Linear Probing | 64 | ~93.0% | 🔄 **Recuperação significativa.** Após a correção do pré-processamento específico, saiu de ~74% para a faixa de 93%. |
-| **ResNeXt50** | Fine-Tuning | 16 | ~93.0% | Desempenho sólido, validando a eficácia das transformações residuais agrupadas neste domínio. |
+| **EfficientNetB0** | Linear Probing | 16 | **~95,8%** | 🏆 **Melhor resultado geral.** Alcançou desempenho próximo ao baseline do artigo (96.97%) com menor custo computacional. |
+| **ResNet50** | Combined | 8 | ~93,6% | A abordagem de dois estágios (50 épocas linear + 50 épocas fine-tuning) refinou bem as features sem causar *overfitting*. |
+| **ResNet50** | Linear Probing | 64 | ~93,9% | Desempenho muito estável. O *batch size* maior ajudou na convergência, já que o *backbone* estava congelado. |
+| **DenseNet121** | Linear Probing | 64 | ~93,03% | 🔄 **Recuperação significativa.** Após a correção do pré-processamento específico, saiu de ~74% para a faixa de 93%. |
+| **ResNeXt50** | Fine-Tuning | 16 | ~93,3% | Desempenho sólido, validando a eficácia das transformações residuais agrupadas neste domínio. |
 
 *Nota: Os valores de acurácia são aproximados com base nas execuções do notebook. O *fine-tuning* foi limitado a 20 camadas descongeladas e *learning rate* de 1e-5 para evitar estouro de memória (OOM) na GPU de 6GB.*
 
@@ -3381,7 +3381,7 @@ Um achado crítico durante a reprodução do estudo foi a sensibilidade das dife
 
 ### Análise das abordagens de Transfer Learning
 
-1. **Linear Probing**: surpreendentemente, esta abordagem (com o *backbone* totalmente congelado) apresentou resultados robustos, especialmente com *batch sizes* maiores (32 e 64). A adição de camadas de *Data Augmentation* (rotação, flip, zoom e contraste) foi fundamental para mitigar o *overfitting*, permitindo que o classificador aprendesse a mapear as features genéricas do ImageNet para as 11 classes específicas sem degradar os pesos originais.
+1. **Linear Probing**: surpreendentemente, esta abordagem (com o *backbone* totalmente congelado) apresentou resultados robustos, especialmente com *batch sizes* de 16 e 64. A adição de camadas de *Data Augmentation* (rotação, flip, zoom e contraste) foi fundamental para mitigar o *overfitting*, permitindo que o classificador aprendesse a mapear as features genéricas do ImageNet para as 11 classes específicas sem degradar os pesos originais.
 
 2. **Fine-Tuning**: devido às limitações de hardware (GPU com 6GB de VRAM), o *fine-tuning* foi aplicado de forma conservadora, descongelando apenas as últimas 20 camadas da rede com uma taxa de aprendizado reduzida (1e-5). Embora essa estratégia tenha prevenido o estouro de memória e o *catastrophic forgetting*, ela não superou consistentemente o *Linear Probing* neste dataset específico, sugerindo que as features de alto nível do ImageNet já são suficientemente discriminativas para esta tarefa.
 
