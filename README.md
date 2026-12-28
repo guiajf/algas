@@ -3369,7 +3369,7 @@ plt.show()
 
 ## Resultados e discussão
 
-O presente estudo teve como objetivo reproduzir e validar a metodologia proposta por Khaldi & Khaldi (2024) para a classificação de imagens microscópicas de fitoplâncton tóxico, utilizando técnicas de *Deep Learning* e *Transfer Learning*. O experimento avaliou quatro arquiteturas de redes neurais convolucionais (ResNet50, ResNeXt50, DenseNet121 e EfficientNetB0) sob três protocolos de treinamento (Linear Probing, Fine-Tuning e Abordagem Combinada), totalizando uma matriz de 36 configurações distintas.
+O presente estudo teve como objetivo reproduzir e validar a metodologia proposta por Khaldi & Khaldi (2024) para a classificação de imagens microscópicas de fitoplâncton tóxico, utilizando técnicas de *Deep Learning* e *Transfer Learning*. O experimento avaliou quatro arquiteturas de redes neurais convolucionais (ResNet50, ResNeXt50, DenseNet121 e EfficientNetB0) sob três protocolos de treinamento (Linear Probing, Fine-Tuning e Abordagem Combinada), totalizando uma matriz de 28 configurações distintas.
 
 ### Desempenho geral dos modelos
 
