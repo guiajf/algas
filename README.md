@@ -70,11 +70,11 @@ Baixamos o arquivo compactado do [Kaggle](https://www.kaggle.com/datasets/mengyu
 ZIP_FILE = "./archive.zip"         
 PASTA_DATASET = "./algae_data_11"   
 
-# 1. Verifica se a pasta do dataset já existe
+# Verifica se a pasta do dataset já existe
 if not os.path.exists(PASTA_DATASET):
     print(f"⚠️ Pasta do dataset '{PASTA_DATASET}' não encontrada.")
     
-    # 2. Se não existe, verifica se o arquivo ZIP está presente
+    # Se não existe, verifica se o arquivo ZIP está presente
     if os.path.exists(ZIP_FILE):
         print(f"📦 Arquivo '{ZIP_FILE}' encontrado. Iniciando a descompactação...")
         try:
@@ -93,7 +93,7 @@ if not os.path.exists(PASTA_DATASET):
 else:
     print(f"✅ Dataset já está disponível em: {os.path.abspath(PASTA_DATASET)}")
 
-# 3. Verificação de segurança: às vezes o ZIP cria uma pasta raiz com nome diferente
+# Verificação de segurança: às vezes o ZIP cria uma pasta raiz com nome diferente
 if not os.path.exists(PASTA_DATASET):
     print("⚠️ A pasta 'algae_data_11' não foi encontrada após a extração. Verificando conteúdo extraído...")
     # Lista apenas diretórios, ignorando pastas de sistema como __MACOSX
@@ -380,7 +380,7 @@ Sobre o *backbone* escolhido, adicionamos uma sequência de camadas que transfor
 
 ```python
 def build_model(backbone_name='ResNet50'):
-    # 1. Seleção do backbone
+    # Seleção do backbone
     if backbone_name == 'ResNet50':
         base_model = ResNet50(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
     elif backbone_name == 'ResNeXt50': 
@@ -392,7 +392,7 @@ def build_model(backbone_name='ResNet50'):
     else:
         raise ValueError(f"Backbone não suportado: {backbone_name}")
 
-    # 2. Data Augmentation (Crucial para evitar overfitting em dataset pequeno)
+    # Data Augmentation (Crucial para evitar overfitting em dataset pequeno)
     data_augmentation = tf.keras.Sequential([
         tf.keras.layers.RandomFlip("horizontal_and_vertical"),
         tf.keras.layers.RandomRotation(0.2),      # Rotação de até 20% (algas não têm "cima" ou "baixo")
@@ -400,7 +400,7 @@ def build_model(backbone_name='ResNet50'):
         tf.keras.layers.RandomContrast(0.2)
     ], name="data_augmentation")
 
-    # 3. Construção do fluxo do modelo (API Funcional)
+    # Construção do fluxo do modelo (API Funcional)
     inputs = base_model.input
     
     # Passa a entrada pela augmentação e depois pelo backbone
@@ -410,7 +410,7 @@ def build_model(backbone_name='ResNet50'):
     # AQUI ESTÁ A LINHA ESSENCIAL: pega a saída do backbone para o classificador
     x = base_model.output 
     
-    # 4. Classificador customizado
+    # Classificador customizado
     x = GlobalAveragePooling2D()(x)
     x = Dense(512, activation='relu')(x)
     x = Dropout(0.5)(x)
@@ -418,7 +418,7 @@ def build_model(backbone_name='ResNet50'):
     # Saída em float32 para compatibilidade com mixed precision
     predictions = Dense(11, activation='softmax', dtype='float32')(x)
     
-    # 5. Montagem final do modelo
+    # Montagem final do modelo
     model = Model(inputs=inputs, outputs=predictions)
     
     return model, base_model
@@ -3335,19 +3335,19 @@ plt.show()
 ```python
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
-# 1. Identificar e carregar o caminho do melhor modelo (ajuste os nomes se necessário)
+# Identificar e carregar o caminho do melhor modelo (ajuste os nomes se necessário)
 best_model_path = "./modelos_treinados/modelo_EfficientNetB0_linear_batch16.keras"
 
-# 2. Carregar o modelo
+# Carregar o modelo
 from tensorflow.keras.models import load_model
 best_model = load_model(best_model_path)
 
-# 3. Fazer previsões no conjunto de teste
+# Fazer previsões no conjunto de teste
 y_pred_probs = best_model.predict(X_test_p)
 y_pred = np.argmax(y_pred_probs, axis=1)
 y_true = np.argmax(Y_test_p, axis=1)
 
-# 4. Gerar e plotar a matriz de confusão
+# Gerar e plotar a matriz de confusão
 cm = confusion_matrix(y_true, y_pred)
 fig, ax = plt.subplots(figsize=(10, 8))
 disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=categorias)
