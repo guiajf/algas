@@ -3238,10 +3238,10 @@ print(df_resultados)
 plt.figure(figsize=(12, 8))
 sns.set_style("whitegrid")
 sns.lineplot(
-    data=df_resultados, x='Batch Size', y='Acurácia no Teste',
+    data=df_resultados, x='Batch Size', y='Acurácia no teste',
     hue='Backbone', style='Abordagem', markers=True, dashes=False
 )
-plt.title('Acurácia no Teste em Função do Batch Size', fontsize=16)
+plt.title('Acurácia no teste em função do batch size', fontsize=16)
 plt.xlabel('Batch Size', fontsize=14)
 plt.ylabel('Acurácia no Teste', fontsize=14)
 plt.legend(title='Backbone / Abordagem', bbox_to_anchor=(1.05, 1), loc='upper left')
@@ -3255,9 +3255,9 @@ plt.show()
     
 
 
-### Tabela 1: Comparativo de Desempenho dos Modelos (Melhores Resultados por Backbone)
+### Tabela 1: Comparativo de desempenho dos modelos (melhores resultados por backbone)
 
-| Backbone | Abordagem | Batch Size | Acurácia no Teste | Observações Principais |
+| Backbone | Abordagem | Batch Size | Acurácia no teste | Observações principais |
 | :--- | :--- | :---: | :---: | :--- |
 | **EfficientNetB0** | Linear Probing | 16 | **~96.0%** | 🏆 **Melhor resultado geral.** Alcançou desempenho equivalente ao baseline do artigo (96.97%) com menor custo computacional. |
 | **ResNet50** | Combined | 8 | ~95.0% | A abordagem de dois estágios (50 épocas linear + 50 épocas fine-tuning) refinou bem as features sem causar *overfitting*. |
@@ -3273,14 +3273,14 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Filtrar apenas o melhor resultado de cada backbone
-melhores_resultados = df_resultados.loc[df_resultados.groupby('Backbone')['Acurácia no Teste'].idxmax()]
+melhores_resultados = df_resultados.loc[df_resultados.groupby('Backbone')['Acurácia no teste'].idxmax()]
 
 plt.figure(figsize=(10, 6))
 sns.set_style("whitegrid")
 bars = sns.barplot(
     data=melhores_resultados, 
     x='Backbone', 
-    y='Acurácia no Teste', 
+    y='Acurácia no teste', 
     hue='Abordagem',
     palette='viridis'
 )
@@ -3291,11 +3291,11 @@ for bar in bars.patches:
                   (bar.get_x() + bar.get_width() / 2, bar.get_height()), 
                   ha='center', va='bottom', fontsize=10, color='black')
 
-plt.title('Melhor Acurácia no Teste por Arquitetura de Rede', fontsize=14, fontweight='bold')
-plt.ylabel('Acurácia no Teste', fontsize=12)
+plt.title('Melhor acurácia no teste por arquitetura de rede', fontsize=14, fontweight='bold')
+plt.ylabel('Acurácia no teste', fontsize=12)
 plt.xlabel('Backbone', fontsize=12)
 plt.ylim(0.85, 1.0) # Ajuste o eixo Y para destacar as diferenças
-plt.legend(title='Abordagem Vencedora')
+plt.legend(title='Abordagem vencedora')
 plt.tight_layout()
 plt.show()
 ```
@@ -3316,7 +3316,7 @@ f1_scores = {k: v['f1-score'] for k, v in melhor_modelo_report.items() if k in c
 
 plt.figure(figsize=(12, 6))
 sns.barplot(x=list(f1_scores.keys()), y=list(f1_scores.values()), palette='magma')
-plt.title('F1-Score por Gênero de Fitoplâncton (EfficientNetB0 - Linear)', fontsize=14, fontweight='bold')
+plt.title('F1-Score por gênero de Fitoplâncton (EfficientNetB0 - Linear)', fontsize=14, fontweight='bold')
 plt.ylabel('F1-Score', fontsize=12)
 plt.xlabel('Gênero', fontsize=12)
 plt.xticks(rotation=45, ha='right')
@@ -3353,7 +3353,7 @@ fig, ax = plt.subplots(figsize=(10, 8))
 disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=categorias)
 disp.plot(cmap='Blues', ax=ax, xticks_rotation=45)
 
-plt.title('Matriz de Confusão - Melhor Modelo (EfficientNetB0)', fontsize=14, fontweight='bold')
+plt.title('Matriz de Confusão - melhor Mmdelo (EfficientNetB0)', fontsize=14, fontweight='bold')
 plt.tight_layout()
 plt.show()
 ```
