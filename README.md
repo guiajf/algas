@@ -2783,12 +2783,7 @@ with open('tabela_comparativa.md', 'w') as f:
     f.write(tabela_md)
 print("\n💾 Tabela Markdown salva em 'tabela_comparativa.md'")
 ```
-| Backbone | Abordagem | Batch Size | Acurácia Val. | Acurácia Teste | F1-Score |
-|----------|-----------|------------|---------------|----------------|----------|
-| DenseNet121 | combined | 8 | 0.9394 | 0.9273 | 0.9259 |
-| EfficientNetB0 | combined | 8 | 0.9394 | 0.9455 | 0.9449 |
-| ResNet101 | combined | 8 | 0.9394 | 0.9303 | 0.9298 |
-| ResNet50 | combined | 16 | 0.9242 | 0.9212 | 0.9205 |
+
 
     
     ### Tabela 1: Comparativo de desempenho (melhores resultados por backbone)
