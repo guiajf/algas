@@ -233,8 +233,6 @@ def preprocess_data(X, Y, backbone_name):
 
 ### Definimos os parâmetros do experimento
 
-### Definimos os parâmetros do experimento
-
 Os parâmetros abaixo controlam o treinamento dos modelos. As escolhas foram feitas para equilibrar fidelidade ao artigo original e viabilidade computacional no hardware disponível (RTX 4050 com 6 GB de VRAM).
 
 **Nota sobre o ResNeXt50:** A lista de *backbones* inclui `'ResNeXt50'`, mas conforme o mecanismo de *fallback* implementado na célula de imports, o modelo efetivamente carregado é o **ResNet101**. O rótulo `ResNeXt50` é mantido nas saídas para facilitar a comparação com o artigo original.
