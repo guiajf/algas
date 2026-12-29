@@ -109,6 +109,12 @@ from tensorflow.keras.callbacks import ReduceLROnPlateau, EarlyStopping
 
 ### Carregamos o dataset
 
+O dataset utilizado neste estudo consiste em **1.650 imagens microscópicas de fitoplâncton tóxico**, distribuídas de forma balanceada em **11 gêneros distintos** (150 imagens por classe): *Anabaena*, *Aphanizomenon*, *Gymnodinium*, *Karenia*, *Microcystis*, *Noctiluca*, *Nodularia*, *Nostoc*, *Oscillatoria*, *Prorocentrum* e *Skeletonema*. 
+
+O dataset foi obtido a partir do repositório público do Kaggle, disponível em: [The Algae Cell Images](https://www.kaggle.com/datasets/mengyuy/the-algae-cell-images).
+
+**Nota metodológica:** O dataset original do Kaggle contém também 4.650 imagens de algas não tóxicas, totalizando 6.300 amostras. Seguindo a metodologia de Khaldi & Khaldi (2024), apenas as 1.650 imagens de algas tóxicas foram utilizadas, pois o objetivo do estudo é a classificação multiclasse dos gêneros nocivos, e não a distinção binária entre tóxicas e não tóxicas.
+
 
 ```python
 PASTA_DATASET = "./algae_data_11"
