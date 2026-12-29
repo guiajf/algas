@@ -233,6 +233,8 @@ def preprocess_data(X, Y, backbone_name):
 
 ### Definimos os parâmetros do experimento
 
+### Definimos os parâmetros do experimento
+
 Os parâmetros abaixo controlam o treinamento dos modelos. As escolhas foram feitas para equilibrar fidelidade ao artigo original e viabilidade computacional no hardware disponível (RTX 4050 com 6 GB de VRAM).
 
 **Nota sobre o ResNeXt50:** A lista de *backbones* inclui `'ResNeXt50'`, mas conforme o mecanismo de *fallback* implementado na célula de imports, o modelo efetivamente carregado é o **ResNet101**. O rótulo `ResNeXt50` é mantido nas saídas para facilitar a comparação com o artigo original.
@@ -2760,6 +2762,8 @@ print("\n💾 Resultados salvos em 'resultados_completos.csv'")
 
 
 ```python
+from IPython.display import Markdown, display
+
 # Selecionar o melhor resultado de cada backbone (pela validação)
 melhores_por_backbone = df_resultados.loc[
     df_resultados.groupby('Backbone')['Acurácia Validação'].idxmax()
@@ -2769,32 +2773,43 @@ melhores_por_backbone = melhores_por_backbone.sort_values(
     'Acurácia Validação', ascending=False
 )
 
-print("\n### Tabela 1: Comparativo de desempenho (melhores resultados por backbone)")
-print("\n| Backbone | Abordagem | Batch Size | Acurácia Val. | Acurácia Teste | F1-Score |")
-print("|----------|-----------|------------|---------------|----------------|----------|")
+# Montar a tabela em Markdown como uma string única
+linhas = [
+    "### Tabela 1: Comparativo de desempenho (melhores resultados por backbone)",
+    "",
+    "| Backbone | Abordagem | Batch Size | Acurácia Val. | Acurácia Teste | F1-Score |",
+    "|----------|-----------|------------|---------------|----------------|----------|",
+]
 
 for _, row in melhores_por_backbone.iterrows():
-    print(f"| {row['Backbone']} | {row['Abordagem']} | {row['Batch Size']} | "
-          f"{row['Acurácia Validação']:.4f} | {row['Acurácia Teste']:.4f} | "
-          f"{row['f1-score']:.4f} |")
+    linhas.append(
+        f"| {row['Backbone']} | {row['Abordagem']} | {row['Batch Size']} | "
+        f"{row['Acurácia Validação']:.4f} | {row['Acurácia Teste']:.4f} | "
+        f"{row['f1-score']:.4f} |"
+    )
 
-tabela_md = melhores_por_backbone.to_markdown(index=False)
+tabela_md = "\n".join(linhas)
+
+# Renderizar como Markdown (não como print)
+display(Markdown(tabela_md))
+
+# Salvar em arquivo para uso posterior (opcional)
 with open('tabela_comparativa.md', 'w') as f:
     f.write(tabela_md)
-print("\n💾 Tabela Markdown salva em 'tabela_comparativa.md'")
+print("💾 Tabela Markdown salva em 'tabela_comparativa.md'")
 ```
 
 
-    
-    ### Tabela 1: Comparativo de desempenho (melhores resultados por backbone)
-    
-    | Backbone | Abordagem | Batch Size | Acurácia Val. | Acurácia Teste | F1-Score |
-    |----------|-----------|------------|---------------|----------------|----------|
-    | EfficientNetB0 | combined | 16 | 0.9424 | 0.9545 | 0.9541 |
-    | DenseNet121 | combined | 16 | 0.9394 | 0.9333 | 0.9316 |
-    | ResNet101 | combined | 16 | 0.9394 | 0.9364 | 0.9358 |
-    | ResNet50 | combined | 16 | 0.9242 | 0.9333 | 0.9327 |
-    
+### Tabela 1: Comparativo de desempenho (melhores resultados por backbone)
+
+| Backbone | Abordagem | Batch Size | Acurácia Val. | Acurácia Teste | F1-Score |
+|----------|-----------|------------|---------------|----------------|----------|
+| EfficientNetB0 | combined | 16 | 0.9424 | 0.9545 | 0.9541 |
+| DenseNet121 | combined | 16 | 0.9394 | 0.9333 | 0.9316 |
+| ResNet101 | combined | 16 | 0.9394 | 0.9364 | 0.9358 |
+| ResNet50 | combined | 16 | 0.9242 | 0.9333 | 0.9327 |
+
+
     💾 Tabela Markdown salva em 'tabela_comparativa.md'
 
 
